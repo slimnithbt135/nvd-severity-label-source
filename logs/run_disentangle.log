@@ -1,0 +1,19 @@
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+D0_train_to_2022 0.5686 0.421 NVD 0.597 CNA 0.551 26s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+D1_plus_2024_NVD_only 0.609 0.456 NVD 0.685 CNA 0.563 31s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+D2_plus_2024_CNA_only 0.6276 0.478 NVD 0.558 CNA 0.67 26s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+D3_plus_2023_2024_NVD_only 0.6101 0.458 NVD 0.69 CNA 0.561 32s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+D4_to_2023_plus_2024_CNA_only 0.6311 0.474 NVD 0.582 CNA 0.661 28s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+D5_train_to_2024_all 0.6533 0.492 NVD 0.678 CNA 0.638 36s
+done

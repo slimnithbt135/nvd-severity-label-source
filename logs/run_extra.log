@@ -1,0 +1,10 @@
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+fit baseline train<=2022: n=103307 in 25s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+fit NVD-labelled only: n=101575 in 23s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+fit train<=2024: n=165623 in 43s
+done

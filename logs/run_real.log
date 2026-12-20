@@ -1,0 +1,42 @@
+sizes 103307 25362 {'test2024': 36954, 'test2025': 43052}
+train class dist [0.15126758 0.42323366 0.40554851 0.01995025]
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+LR C 1.0 val macro-F1 0.5223 11 s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+LR C 4.0 val macro-F1 0.5401 17 s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+LR C 16.0 val macro-F1 0.5467 34 s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric attackVector val acc 0.9217
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric attackComplexity val acc 0.979
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric privilegesRequired val acc 0.8023
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric userInteraction val acc 0.9442
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric scope val acc 0.9738
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric confidentialityImpact val acc 0.8603
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric integrityImpact val acc 0.8601
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+metric availabilityImpact val acc 0.8846
+test2024 rule_based_original 0.2743
+test2024 keyword_original 0.2999
+test2024 fasttext_style_original 0.291
+test2025 rule_based_original 0.303
+test2025 keyword_original 0.3271
+test2025 fasttext_style_original 0.322
+done 173 s

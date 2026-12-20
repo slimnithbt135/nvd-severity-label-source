@@ -1,0 +1,101 @@
+{
+ "model": "distilroberta-base",
+ "train_n": 103307,
+ "val": {
+  "eval_loss": 0.6224544644355774,
+  "eval_accuracy": 0.7420550429776831,
+  "eval_macro_f1": 0.5971999171788096,
+  "eval_runtime": 23.1541,
+  "eval_samples_per_second": 1095.355,
+  "eval_steps_per_second": 8.595,
+  "epoch": 2.0
+ },
+ "test2024": {
+  "accuracy": 0.6773826919954538,
+  "acc_ci95": [
+   0.6720348270823185,
+   0.6822421118146885
+  ],
+  "macro_f1": 0.525448357157104,
+  "accuracy_NVD": 0.7244488083549049,
+  "accuracy_CNA": 0.6048941435248831,
+  "abstention": [
+   {
+    "coverage": 0.3,
+    "accuracy": 0.9060977809850261
+   },
+   {
+    "coverage": 0.4,
+    "accuracy": 0.8621879439821393
+   },
+   {
+    "coverage": 0.5,
+    "accuracy": 0.8172322346701304
+   },
+   {
+    "coverage": 0.6,
+    "accuracy": 0.7829695110950748
+   },
+   {
+    "coverage": 0.7,
+    "accuracy": 0.7573356013453435
+   },
+   {
+    "coverage": 0.8,
+    "accuracy": 0.7328755539018368
+   },
+   {
+    "coverage": 0.9,
+    "accuracy": 0.7066269769679475
+   },
+   {
+    "coverage": 1.0,
+    "accuracy": 0.6773826919954538
+   }
+  ]
+ },
+ "test2025": {
+  "accuracy": 0.6153953358728979,
+  "acc_ci95": [
+   0.6110627845396265,
+   0.6201837313016817
+  ],
+  "macro_f1": 0.47350899179546746,
+  "accuracy_NVD": 0.6928921568627451,
+  "accuracy_CNA": 0.568083196169385,
+  "abstention": [
+   {
+    "coverage": 0.3,
+    "accuracy": 0.8052651955090979
+   },
+   {
+    "coverage": 0.4,
+    "accuracy": 0.7680603948896632
+   },
+   {
+    "coverage": 0.5,
+    "accuracy": 0.7324166124686425
+   },
+   {
+    "coverage": 0.6,
+    "accuracy": 0.7094576284309551
+   },
+   {
+    "coverage": 0.7,
+    "accuracy": 0.6899389434563313
+   },
+   {
+    "coverage": 0.8,
+    "accuracy": 0.6703057402514445
+   },
+   {
+    "coverage": 0.9,
+    "accuracy": 0.6472926237547102
+   },
+   {
+    "coverage": 1.0,
+    "accuracy": 0.6153953358728979
+   }
+  ]
+ }
+}

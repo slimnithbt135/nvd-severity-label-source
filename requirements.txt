@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+# transformer experiments only (GPU):
+torch
+transformers
+datasets
+accelerate
