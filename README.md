@@ -15,9 +15,10 @@ Everything reported in the paper comes from the scripts and result files in this
 | `run_extra.py` | Label source, training window, agreement, duplicates and Naive Bayes (Tables 8, 9, 11). |
 | `run_disentangle.py` | Adds 2024 records of one label source at a time (Table 10). |
 | `run_transformer.py`, `run_transformer_v2.py` | Fine-tuned DistilRoBERTa; v2 takes a training window and a seed (Table 12). GPU needed. |
+| `run_diagnostics.py` | Confusion matrices, calibration (ECE), class composition of deferred records, paired bootstrap and class weighting for the linear model (Section 5.12, Tables 13 to 15). |
 | `make_figures.py` | Fig. 1 to Fig. 5 (EPS, PDF, 600-dpi PNG). |
 | `notebooks/` | Google Colab notebooks that run the transformer jobs on a free T4 GPU. |
-| `data/nvd_severity.csv.gz` | The derived dataset (304,343 records, 2016 to 2026; the paper uses 2016 to 2025). |
+| `data/nvd_severity.csv.gz.*.part` | The derived dataset (304,343 records, 2016 to 2026; the paper uses 2016 to 2025), split into 15 MB parts so it can be uploaded through the GitHub web page. |
 | `data/*.json` | The earlier benchmark files, used only to reproduce the earlier numbers. |
 | `results/` | The result files behind every table and figure (`tf_results/` holds the five transformer runs). |
 | `figures/` | The figures as used in the paper. |
@@ -29,7 +30,8 @@ Python 3.10 or newer.
 
 ```bash
 pip install -r requirements.txt
-gunzip -c data/nvd_severity.csv.gz > nvd_severity.csv
+cat data/nvd_severity.csv.gz.*.part | gunzip > nvd_severity.csv
+# Windows (PowerShell): cmd /c "copy /b data\nvd_severity.csv.gz.*.part nvd_severity.csv.gz" , then unzip with 7-Zip or gunzip
 ```
 
 The transformer scripts also need `torch`, `transformers`, `datasets` and `accelerate` (see `requirements.txt`) and a GPU.
@@ -40,6 +42,7 @@ The transformer scripts also need `torch`, `transformers`, `datasets` and `accel
 python run_real.py                     # results/results_real.json          (about 5 min on a laptop)
 python run_extra.py                    # results/results_extra.json
 python run_disentangle.py              # results/results_disentangle.json   (about 3 min)
+python run_diagnostics.py nvd_severity.csv results/results_diagnostics.json   # about 4 min
 python make_figures.py                 # figures/Fig1..Fig5
 # GPU (Colab or Kaggle):
 python run_transformer.py nvd_severity.csv results/results_transformer.json distilroberta-base
