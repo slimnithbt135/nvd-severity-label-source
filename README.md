@@ -1,6 +1,6 @@
 # Predicting vulnerability severity from text when the label source changes
 
-Code, data and results for the paper **"Vulnerability Severity Prediction from Text When the Label Source Changes: Evidence from the National Vulnerability Database"** (Thabet Slimani, Applied College, Taif University). The paper studies how well CVSS severity (Low, Medium, High, Critical) can be predicted from a CVE description, and what happens when the severity label comes from the CVE Numbering Authority (CNA) instead of NVD analysts.
+Code, data and results for the paper **"Temporal Vulnerability Severity Prediction under Label-Source Shift: Evidence from NVD and CNA Assessments"** (Thabet Slimani, Applied College, Taif University). The paper studies how well CVSS severity (Low, Medium, High, Critical) can be predicted from a CVE description, and what happens when the severity label comes from the CVE Numbering Authority (CNA) instead of NVD analysts.
 
 Everything reported in the paper comes from the scripts and result files in this repository. No number was estimated by hand.
 
@@ -63,7 +63,7 @@ The raw yearly files come from the community mirror [fkie-cad/nvd-json-data-feed
 python build_dataset.py
 ```
 
-The mirror updates every day, so a new download changes the partial 2026 counts and may change a few older records. The derived file in `data/` is the exact one used in the paper.
+The mirror synchronises with the NVD every two hours and builds its release archives daily, so a new download changes the partial 2026 counts and may change a few older records. The derived file in `data/` is the exact one used in the paper.
 
 ## Notes
 
