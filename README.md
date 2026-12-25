@@ -16,6 +16,7 @@ Everything reported in the paper comes from the scripts and result files in this
 | `run_disentangle.py` | Adds 2024 records of one label source at a time (Table 10). |
 | `run_transformer.py`, `run_transformer_v2.py` | Fine-tuned DistilRoBERTa; v2 takes a training window and a seed (Table 12). GPU needed. |
 | `run_diagnostics.py` | Confusion matrices, calibration (ECE), class composition of deferred records, paired bootstrap and class weighting for the linear model (Section 5.12, Tables 13 to 15). |
+| `run_paired_comparison.py` | Paired bootstrap and McNemar comparison of the transformer and the logistic regression on identical records (Section 5.12, Table 16). Needs `results/tf_probs/*_probs.npz`. |
 | `make_figures.py` | Fig. 1 to Fig. 5 (EPS, PDF, 600-dpi PNG). |
 | `notebooks/` | Google Colab notebooks that run the transformer jobs on a free T4 GPU. |
 | `data/nvd_severity.csv.gz.*.part` | The derived dataset (304,343 records, 2016 to 2026; the paper uses 2016 to 2025), split into 15 MB parts so it can be uploaded through the GitHub web page. |
@@ -43,13 +44,14 @@ python run_real.py                     # results/results_real.json          (abo
 python run_extra.py                    # results/results_extra.json
 python run_disentangle.py              # results/results_disentangle.json   (about 3 min)
 python run_diagnostics.py nvd_severity.csv results/results_diagnostics.json   # about 4 min
+python run_paired_comparison.py nvd_severity.csv results/tf_probs results/results_paired_comparison.json   # about 3 min
 python make_figures.py                 # figures/Fig1..Fig5
 # GPU (Colab or Kaggle):
 python run_transformer.py nvd_severity.csv results/results_transformer.json distilroberta-base
 python run_transformer_v2.py nvd_severity.csv tf_results 2024 0      # args: csv out_dir TRAIN_END SEED
 ```
 
-`notebooks/transformer_refit_colab.ipynb` runs the five transformer jobs of Section 5.11 in one go (about 40 minutes on a T4).
+`notebooks/transformer_refit_colab.ipynb` runs the five transformer jobs of Section 5.11 in one go (about 40 minutes on a T4). `notebooks/transformer_probs_colab.ipynb` runs the same jobs with the current `run_transformer_v2.py`, which also saves the predicted probabilities of every test record (`*_probs.npz`) and adds calibration, confusion matrices and deferral composition to each result file.
 
 Splits: train 2016 to 2022, validation 2023, test 2024 and test 2025 (refit runs train on 2016 to 2024 and test on 2025).
 

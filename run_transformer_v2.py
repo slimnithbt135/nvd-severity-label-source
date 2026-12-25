@@ -6,7 +6,9 @@ Usage:
   TRAIN_END = 2024 -> train 2016-2024, test 2025 only
 Settings are fixed for every run (no tuning on test data): 2 epochs, batch 32, lr 3e-5,
 weight decay 0.01, 6% linear warm-up, max length 128; the model after epoch 2 is used.
-Writes out_dir/tf_{model}_end{TRAIN_END}_seed{SEED}.json (skips if it already exists).
+Writes out_dir/tf_{model}_end{TRAIN_END}_seed{SEED}.json (skips if it already exists) and
+out_dir/tf_{model}_end{TRAIN_END}_seed{SEED}_probs.npz with the record ids, labels and softmax probabilities of every
+test record (arrays <test>_ids, <test>_y, <test>_probs), so calibration, confusion matrices and paired tests can be computed later.
 """
 import os, sys, json, numpy as np, pandas as pd, torch
 from sklearn.metrics import accuracy_score, f1_score, cohen_kappa_score, precision_recall_fscore_support
@@ -54,6 +56,7 @@ tr.train()
 out = {"model": MODEL, "train_end": END, "seed": SEED, "train_n": int(len(train)),
        "train_cna_share": float((train.label_source == "CNA").mean())}
 rng = np.random.RandomState(5)
+probs_store = {}
 for name, tdf in tests.items():
     logits = tr.predict(DS(tdf)).predictions
     p = logits.argmax(-1); y = tdf.y.values
@@ -75,7 +78,23 @@ for name, tdf in tests.items():
     prob = torch.softmax(torch.tensor(logits), -1).numpy()
     order = np.argsort(-prob.max(1))
     r["abstention"] = [{"coverage": c, "accuracy": float(ok[order[: int(c * len(y))]].mean())} for c in (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)]
+    # calibration (15 equal-width bins), confusion matrix, class composition of the deferred half
+    conf = prob.max(1); edges = np.linspace(0, 1, 16); ece = 0.0; rel = []
+    for b in range(15):
+        m = (conf >= edges[b]) & (conf <= edges[b + 1]) if b == 0 else (conf > edges[b]) & (conf <= edges[b + 1])
+        if m.sum():
+            ece += m.mean() * abs(ok[m].mean() - conf[m].mean())
+            rel.append({"lo": float(edges[b]), "hi": float(edges[b + 1]), "n": int(m.sum()), "mean_conf": float(conf[m].mean()), "accuracy": float(ok[m].mean())})
+    r["ece"] = float(ece); r["mean_confidence"] = float(conf.mean()); r["reliability"] = rel
+    r["confusion_rows_true_cols_pred"] = [[int(((y == a) & (p == b2)).sum()) for b2 in range(4)] for a in range(4)]
+    kept = np.zeros(len(y), bool); kept[order[: len(y) // 2]] = True
+    r["coverage50"] = {"accuracy_answered": float(ok[kept].mean()), "accuracy_deferred": float(ok[~kept].mean()),
+                       "class_share_all": [float((y == c).mean()) for c in range(4)],
+                       "class_share_answered": [float((y[kept] == c).mean()) for c in range(4)],
+                       "deferral_rate_by_class": [float((~kept[y == c]).mean()) for c in range(4)]}
+    probs_store[name + "_ids"] = tdf.id.values.astype(str); probs_store[name + "_y"] = y.astype(np.int8); probs_store[name + "_probs"] = prob.astype(np.float32)
     out[name] = r
     print(name, round(r["accuracy"], 4), round(r["macro_f1"], 4), flush=True)
+np.savez_compressed(OUT.replace(".json", "_probs.npz"), **probs_store)
 json.dump(out, open(OUT, "w"), indent=1)
 print("saved", OUT)

@@ -1,0 +1,12 @@
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+LR_to2022 0.5686 ECE 0.2303 28s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+LR_to2024 0.6533 ECE 0.1492 43s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=2', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+LR_to2024_balanced 0.6188 ECE 0.2178 124s
+done {'to2024_minus_to2022': {'difference': 0.08466505621109356, 'ci95': [0.08046025736318871, 0.0889621852643315], 'resamples': 1000}, 'balanced_minus_plain_to2024': {'difference': -0.034493171048964044, 'ci95': [-0.03788441884233021, -0.030939329183313203], 'resamples': 1000}}
